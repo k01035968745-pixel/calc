@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>fx-570ES PLUS Master Guide</title>
+    <style>
+        :root {
+            --ios-bg: #f2f2f7;
+            --calc-body: #1c1c1e;
+            --btn-gray: #3a3a3c;
+            --btn-num: #636366;
+            --ios-blue: #007aff;
+            --shift: #ff9f0a;
+            --alpha: #ff3b30;
+            --eng-blue: #5ac8fa;
+        }
+
+        body { margin: 0; background: var(--ios-bg); font-family: -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+        .app { width: 100%; max-width: 430px; margin: 0 auto; min-height: 100vh; position: relative; display: flex; flex-direction: column; }
+
+        .view { display: none; flex: 1; padding-bottom: 100px; }
+        .view.active { display: block; }
+        #view-3 { display: none; flex-direction: column; height: calc(100vh - 85px); }
+        #view-3.active { display: flex; }
+
+        /* --- 첫번째 창 스타일 (절대 보존) --- */
+        .calc-shell { background: var(--calc-body); padding: 30px 12px; border-radius: 40px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); margin: 10px; }
+        .lcd { background: #2c2c2e; height: 85px; border-radius: 12px; margin-bottom: 40px; border: 1px solid #444; }
+        .top-master-grid { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; height: 120px; }
+        .side-col { display: flex; flex-direction: column; justify-content: space-between; height: 100%; width: 32%; }
+        .replay-pad { width: 90px; height: 90px; background: #333; border-radius: 50%; border: 3px solid #555; position: relative; cursor: pointer; }
+        .btn-box { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; cursor: pointer; }
+        .s-lbl { color: var(--shift); font-size: 8px; position: absolute; top: -15px; left: 10%; font-weight: bold; }
+        .a-lbl { color: var(--alpha); font-size: 8.5px; position: absolute; top: -15px; right: 10%; font-weight: bold; }
+        .b-lbl { color: var(--eng-blue); font-size: 8.5px; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-weight: bold; }
+        .btn { width: 88%; aspect-ratio: 1.4/1; border-radius: 8px; border: none; background: var(--btn-gray); color: #fff; font-size: 11px; font-weight: bold; }
+        .btn.num { background: var(--btn-num); font-size: 16px; }
+        .btn.orange { background: #ff3b30; }
+        .grid-3-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px 6px; margin-bottom: 30px; }
+        .grid-4-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px 6px; }
+        #desc-box { background: #fff; padding: 22px; border-radius: 20px; margin: 20px 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); min-height: 110px; }
+
+        /* --- 두번째 창 스타일 (절대 보존) --- */
+        .master-card { background: #fff; border-radius: 15px; padding: 18px; margin: 0 15px 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); cursor: pointer; }
+        .master-card h3 { margin: 0; font-size: 17px; color: #1c1c1e; }
+        .master-card p { margin: 5px 0 0; font-size: 13px; color: #8e8e93; }
+
+        /* --- 세번째 창 스타일 (심화형 맥락 분석 Q&A) --- */
+        #chat-container { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 12px; background: #f2f2f7; }
+        .msg { max-width: 85%; padding: 12px 16px; border-radius: 20px; font-size: 15px; line-height: 1.5; }
+        .msg.bot { background: #fff; color: #000; align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        .msg.user { background: var(--ios-blue); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .chat-input-area { background: #fff; padding: 10px 15px 35px; border-top: 0.5px solid #d1d1d6; display: flex; gap: 10px; }
+        .chat-input { flex: 1; background: #f2f2f7; border: none; border-radius: 20px; padding: 10px 15px; outline: none; font-size: 16px; }
+
+        #detail-view { position: fixed; top: 0; left: 100%; width: 100%; height: 100%; background: var(--ios-bg); z-index: 2000; transition: 0.3s; overflow-y: auto; }
+        #detail-view.open { left: 0; }
+        .key-badge { background: #e5e5ea; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 12px; border-bottom: 2px solid #c7c7cc; color: #000; display: inline-block; }
+
+        nav { display: flex; background: rgba(255,255,255,0.9); backdrop-filter: blur(15px); border-top: 0.5px solid #d1d1d6; position: fixed; bottom: 0; width: 100%; max-width: 430px; z-index: 1000; }
+        nav button { flex: 1; padding: 18px 0; border: none; background: none; font-size: 11px; color: #8e8e93; font-weight: 500; cursor: pointer; }
+        nav button.active { color: var(--ios-blue); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <div id="view-1" class="view active">
+        <header><h1 style="font-size:24px; font-weight:800; padding:20px 15px 10px; margin:0;">버튼 설명</h1></header>
+        <div class="calc-shell">
+            <div class="lcd"></div>
+            <div class="top-master-grid">
+                <div class="side-col">
+                    <div style="display: flex; gap: 6px;">
+                        <div class="btn-box" onclick="smartShow('SHIFT', '조합 기능 활성화', '', '')"><button class="btn" style="color:var(--shift)">SHIFT</button></div>
+                        <div class="btn-box" onclick="smartShow('ALPHA', '변수 기능 활성화', '', '')"><button class="btn" style="color:var(--alpha)">ALPHA</button></div>
+                    </div>
+                    <div style="display: flex; gap: 6px;">
+                        <div class="btn-box" onclick="smartShow('CALC', '대입 계산', 'SOLVE', '=', '', '방정식 해', '등호')"><span class="s-lbl">SOLVE</span><span class="a-lbl">=</span><button class="btn">CALC</button></div>
+                        <div class="btn-box" onclick="smartShow('∫', '적분', 'd/dx', ':', '', '미분', '구분자')"><span class="s-lbl">d/dx</span><span class="a-lbl">:</span><button class="btn">∫</button></div>
+                    </div>
+                </div>
+                <div class="replay-pad" onclick="smartShow('REPLAY', '방향키 이동', '', '')"></div>
+                <div class="side-col">
+                    <div style="display: flex; gap: 6px;">
+                        <div class="btn-box" onclick="smartShow('MODE', '모드 설정', 'SETUP', '', '', '환경 설정', '')"><span class="s-lbl">SETUP</span><button class="btn">MODE</button></div>
+                        <div class="btn-box" onclick="smartShow('ON', '전원 켜기', '', '')"><button class="btn" style="color:var(--alpha)">ON</button></div>
+                    </div>
+                    <div style="display: flex; gap: 6px;">
+                        <div class="btn-box" onclick="smartShow('x⁻¹', '역수', 'x!', '', '', '팩토리얼', '')"><span class="s-lbl">x!</span><button class="btn">x⁻¹</button></div>
+                        <div class="btn-box" onclick="smartShow('log', '로그', 'Σ', '', '', '합계', '')"><span class="s-lbl">Σ</span><button class="btn">log</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="grid-3-6" id="midGrid"></div>
+            <div class="grid-4-5" id="lowGrid"></div>
+        </div>
+        <div id="desc-box">버튼을 눌러 기능을 확인하세요.</div>
+    </div>
+
+    <div id="view-2" class="view">
+        <header><h1 style="font-size:24px; font-weight:800; padding:20px 15px 10px; margin:0;">고난도 연산</h1></header>
+        <div id="master-list" style="padding-top:10px"></div>
+    </div>
+
+    <div id="view-3" class="view">
+        <header><h1 style="font-size:24px; font-weight:800; padding:20px 15px 10px; margin:0;">실시간 Q&A</h1></header>
+        <div id="chat-container">
+            <div class="msg bot">반갑습니다! 사용자의 질문 의도를 더 정확하게 파악하도록 업그레이드되었습니다.<br><b>상황에 맞춰 질문해 보세요.</b></div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" class="chat-input" placeholder="질문을 입력하세요..." onkeypress="if(event.keyCode==13) sendMessage()">
+            <button onclick="sendMessage()" style="background:var(--ios-blue); color:#fff; border:none; border-radius:50%; width:35px; height:35px; cursor:pointer; font-weight:bold;">↑</button>
+        </div>
+    </div>
+
+    <div id="detail-view">
+        <button onclick="closeDetail()" style="padding:20px; border:none; background:none; color:var(--ios-blue); font-size:17px;">〈 뒤로가기</button>
+        <div id="detail-content" style="padding:0 20px 40px"></div>
+    </div>
+
+    <nav>
+        <button id="tab-1" class="active" onclick="switchTab(1)">버튼 설명</button>
+        <button id="tab-2" onclick="switchTab(2)">고난도 연산</button>
+        <button id="tab-3" onclick="switchTab(3)">실시간 Q&A</button>
+    </nav>
+</div>
+
+<script>
+    /* 데이터 (보존) */
+    const midKeys = [
+        {n:'■/□', s:'■', a:'', d:'분수 입력', sd:'대분수'}, {n:'√', s:'³√', a:'', d:'제곱근', sd:'세제곱근'},
+        {n:'x²', s:'√', a:'', b:'DEC', d:'제곱', sd:'거듭제곱근', bd:'10진수'}, {n:'x■', s:'ⁿ√', a:'', b:'HEX', d:'N제곱', sd:'임의제곱근', bd:'16진수'},
+        {n:'log', s:'10■', a:'', b:'BIN', d:'상용 로그', sd:'10지수', bd:'2진수'}, {n:'ln', s:'e■', a:'', b:'OCT', d:'자연 로그', sd:'e지수', bd:'8진수'},
+        {n:'(-)', s:'∠', a:'A', d:'음수', sd:'각도', ad:'변수A'}, {n:'.,,,', s:'←', a:'B', d:'도분초', sd:'역변환', ad:'변수B'},
+        {n:'hyp', s:'Abs', a:'C', d:'쌍곡선', sd:'절대값', ad:'변수C'}, {n:'sin', s:'s⁻¹', a:'D', d:'사인', sd:'아크사인', ad:'변수D'},
+        {n:'cos', s:'c⁻¹', a:'E', d:'코사인', sd:'아크코사인', ad:'변수E'}, {n:'tan', s:'t⁻¹', a:'F', d:'탄젠트', sd:'아크탄젠트', ad:'변수F'},
+        {n:'RCL', s:'STO', a:'', d:'호출', sd:'저장'}, {n:'ENG', s:'←', a:'', b:'i', d:'공학단위', sd:'역변환', bd:'허수 i'},
+        {n:'(', s:'%', a:'', d:'괄호 열기', sd:'백분율'}, {n:')', s:',', a:'X', d:'괄호 닫기', sd:'쉼표', ad:'변수X'},
+        {n:'S⇔D', s:'a ᵇ/꜀⇔ᵈ/꜀', a:'Y', d:'소수/분수 변환', sd:'대분수 변환', ad:'변수Y'}, {n:'M+', s:'M-', a:'M', d:'메모리 더하기', sd:'메모리 빼기', ad:'변수M'}
+    ];
+    const lowKeys = [
+        {n:'7', s:'CONST', d:'숫자7', sd:'과학상수'}, {n:'8', s:'CONV', d:'숫자8', sd:'단위변환'}, {n:'9', s:'CLR', d:'숫자9', sd:'초기화'}, {n:'DEL', s:'INS', c:'orange', d:'삭제', sd:'삽입'}, {n:'AC', s:'OFF', c:'orange', d:'올클리어', sd:'전원끄기'},
+        {n:'4', s:'MATRIX', d:'숫자4', sd:'행렬'}, {n:'5', s:'VECTOR', d:'숫자5', sd:'벡터'}, {n:'6', s:'', d:'숫자6'}, {n:'×', s:'nPr', d:'곱하기', sd:'순열'}, {n:'÷', s:'nCr', d:'나누기', sd:'조합'},
+        {n:'1', s:'STAT', d:'숫자1', sd:'통계'}, {n:'2', s:'CMPLX', d:'숫자2', sd:'복소수'}, {n:'3', s:'BASE', d:'숫자3', sd:'진법'}, {n:'+', s:'Pol', d:'더하기', sd:'극좌표변환'}, {n:'-', s:'Rec', d:'빼기', sd:'직교좌표변환'},
+        {n:'0', s:'Rnd', d:'숫자0', sd:'반올림'}, {n:'.', s:'Ran#', a:'RanInt', d:'소수점', sd:'난수', ad:'랜덤정수'}, {n:'x10ˣ', s:'π', a:'e', d:'지수', sd:'원주율', ad:'자연상수'}, {n:'Ans', s:'DRG', d:'이전결과', sd:'각도단위변환'}, {n:'=', s:'', d:'계산실행'}
+    ];
+    const masterData = [
+        { id: 0, title: "SOLVE (방정식 해)", sub: "X값이 포함된 해 구하기", steps: ["수식 입력 (예: 2X + 3 = 9)", "등호(=)는 <span class='key-badge'>ALPHA</span> + <span class='key-badge'>CALC</span>", "<span class='key-badge'>SHIFT</span> + <span class='key-badge'>CALC</span> (SOLVE) 클릭", "화면에 'Solve for X'가 뜨면 <span class='key-badge'>=</span> 클릭"] },
+        { id: 1, title: "복소수 연산 (CMPLX)", sub: "허수 i 및 극좌표 연산", steps: ["<span class='key-badge'>MODE</span> -> <span class='key-badge'>2</span> (CMPLX) 진입", "허수 i는 <span class='key-badge'>ENG</span> 버튼으로 입력", "극좌표 변환은 <span class='key-badge'>SHIFT</span> + <span class='key-badge'>2</span> -> 3번 선택"] },
+        { id: 2, title: "통계 및 회귀 (STAT)", sub: "평균, 표준편차 계산", steps: ["<span class='key-badge'>MODE</span> -> <span class='key-badge'>3</span> (STAT) 진입", "데이터 입력 후 <span class='key-badge'>AC</span>로 나감", "<span class='key-badge'>SHIFT</span> + <span class='key-badge'>1</span> (STAT) 클릭", "Var 메뉴에서 평균(x̄) 등 확인"] },
+        { id: 3, title: "행렬 연산 (MATRIX)", sub: "행렬 곱 및 역행렬", steps: ["<span class='key-badge'>MODE</span> -> <span class='key-badge'>6</span> (MATRIX) 진입", "행렬 크기 지정 및 데이터 입력", "<span class='key-badge'>AC</span>로 저장 후 <span class='key-badge'>SHIFT</span> + <span class='key-badge'>4</span>에서 호출"] },
+        { id: 4, title: "단위 변환 (CONV)", sub: "길이, 무게 등 단위 변환", steps: ["숫자 입력", "<span class='key-badge'>SHIFT</span> + <span class='key-badge'>8</span> (CONV) 클릭", "뚜껑의 코드(01~40) 입력 후 <span class='key-badge'>=</span>"] },
+        { id: 5, title: "진법 변환 (BASE-N)", sub: "2진수, 16진수 상호 변환", steps: ["<span class='key-badge'>MODE</span> -> <span class='key-badge'>4</span> (BASE-N) 진입", "진법 버튼(<span class='key-badge'>DEC</span>, <span class='key-badge'>BIN</span> 등) 선택", "숫자 입력 후 다른 진법 버튼 클릭"] },
+        { id: 6, title: "수열의 합 (Σ)", sub: "Sigma 연산", steps: ["<span class='key-badge'>SHIFT</span> + <span class='key-badge'>log</span> (Σ) 클릭", "X 수식 입력 (X는 <span class='key-badge'>ALPHA</span> + <span class='key-badge'>)</span>)", "방향키로 범위 입력 후 <span class='key-badge'>=</span>"] }
+    ];
+
+    function build() {
+        const mg = document.getElementById('midGrid');
+        midKeys.forEach(k => {
+            mg.innerHTML += `<div class="btn-box" onclick="smartShow('${k.n}', '${k.d}', '${k.s}', '${k.a}', '${k.b}', '${k.sd}', '${k.ad}', '${k.bd}')">${k.s ? `<span class="s-lbl">${k.s}</span>` : ''}${k.a ? `<span class="a-lbl">${k.a}</span>` : ''}${k.b ? `<span class="b-lbl">${k.b}</span>` : ''}<button class="btn">${k.n}</button></div>`;
+        });
+        const lg = document.getElementById('lowGrid');
+        lowKeys.forEach(k => {
+            lg.innerHTML += `<div class="btn-box" onclick="smartShow('${k.n}', '${k.d}', '${k.s}', '${k.a}', '', '${k.sd}', '${k.ad}', '')">${k.s ? `<span class="s-lbl">${k.s}</span>` : ''}${k.a ? `<span class="a-lbl">${k.a}</span>` : ''}<button class="btn num ${k.c||''}">${k.n}</button></div>`;
+        });
+        const list = document.getElementById('master-list');
+        masterData.forEach(item => {
+            list.innerHTML += `<div class="master-card" onclick="openDetail(${item.id})"><div><h3>${item.title}</h3><p>${item.sub}</p></div><div style="color:#c7c7cc">〉</div></div>`;
+        });
+    }
+
+    function smartShow(main, mainDesc, sLabel, aLabel, bLabel, sDesc, aDesc, bDesc) {
+        let html = `<div style="margin-bottom:12px; border-bottom:1.5px solid #f2f2f7; padding-bottom:8px;"><strong style="font-size:17px;">[${main}] 기능 상세</strong></div>`;
+        if (mainDesc && mainDesc !== 'undefined') html += `<div><b>[기본]</b> ${mainDesc}</div>`;
+        if (sLabel && sDesc && sDesc !== 'undefined') html += `<div style="color:var(--shift)"><b>[SHIFT]</b> ${sLabel} : ${sDesc}</div>`;
+        if (aLabel && aDesc && aDesc !== 'undefined') html += `<div style="color:var(--alpha)"><b>[ALPHA]</b> ${aLabel} : ${aDesc}</div>`;
+        if (bLabel && bDesc && bDesc !== 'undefined') html += `<div style="color:var(--eng-blue)"><b>[모드]</b> ${bLabel} : ${bDesc}</div>`;
+        document.getElementById('desc-box').innerHTML = html;
+        switchTab(1);
+    }
+
+    function openDetail(id) {
+        const item = masterData[id];
+        let stepsHtml = item.steps.map((s, i) => `<div style="display:flex; gap:10px; margin-bottom:15px;"><div style="background:var(--ios-blue); color:#fff; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0;">${i+1}</div><div style="font-size:15px; line-height:1.4;">${s}</div></div>`).join('');
+        document.getElementById('detail-content').innerHTML = `<h2 style="font-size:22px; margin:20px 0 5px;">${item.title}</h2><p style="color:#8e8e93; margin-bottom:25px;">${item.sub}</p><div style="background:#fff; border-radius:15px; padding:20px;">${stepsHtml}</div>`;
+        document.getElementById('detail-view').classList.add('open');
+    }
+
+    function closeDetail() { document.getElementById('detail-view').classList.remove('open'); }
+
+    function switchTab(n) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById(`view-${n}`).classList.add('active');
+        document.getElementById(`tab-${n}`).classList.add('active');
+    }
+
+    /* --- [핵심 심화 업데이트] 맥락 분석형 Q&A 엔진 --- */
+    function sendMessage() {
+        const input = document.getElementById('chat-input');
+        const text = input.value.trim();
+        if(!text) return;
+        addMsg(text, 'user');
+        input.value = '';
+
+        setTimeout(() => {
+            const raw = text.replace(/ /g, "");
+            let res = "";
+
+            // 1. 결과값 변환 맥락 (가장 높은 우선순위)
+            if (raw.match(/(소수|분수|바꾸기|변환|확인|나와|나오는데|결과)/) && raw.match(/(소수|점|분수)/)) {
+                res = "계산 결과가 분수로 나올 때 소수로 바로 확인하려면 <span class='key-badge'>S⇔D</span> 버튼을 누르시면 됩니다. <br><br>💡 <b>팁:</b> 항상 소수로 나오게 설정하려면 <span class='key-badge'>SHIFT</span> + <span class='key-badge'>MODE</span> -> 2번(LineIO)을 선택하세요.";
+            }
+            // 2. 방정식/해 맥락 (입력 vs 실행 구분)
+            else if (raw.match(/(방정식|solve|해|미지수|x값)/)) {
+                if (raw.match(/(안나와|방법|어떻게해|식만)/)) {
+                    res = "방정식 식을 쓴 뒤에는 그냥 <span class='key-badge'>=</span>이 아니라 반드시 <span class='key-badge'>SHIFT</span> + <span class='key-badge'>CALC</span>(SOLVE)를 누른 후, 화면에 숫자가 뜨면 다시 한 번 <span class='key-badge'>=</span>를 눌러야 진짜 해가 계산됩니다.";
+                } else {
+                    res = "방정식을 입력하려면 <span class='key-badge'>ALPHA</span> + <span class='key-badge'>CALC</span>로 등호(=)를 넣고, 계산할 때는 <span class='key-badge'>SHIFT</span> + <span class='key-badge'>CALC</span>를 사용하세요.";
+                }
+            }
+            // 3. 행렬 맥락 (입력 vs 호출 구분)
+            else if (raw.match(/(행렬|matrix|곱셈)/)) {
+                if (raw.match(/(다넣었는데|그다음|계산)/)) {
+                    res = "데이터 입력을 마쳤다면 <span class='key-badge'>AC</span>를 눌러 화면을 비운 뒤, <span class='key-badge'>SHIFT</span> + <span class='key-badge'>4</span>를 눌러 저장된 행렬(MatA 등)을 호출하여 연산 기호와 함께 식을 만드세요.";
+                } else {
+                    res = "행렬 모드는 <span class='key-badge'>MODE</span> -> 6번입니다. 먼저 크기를 정하고 숫자를 채워 넣으세요.";
+                }
+            }
+            // 4. 루트/분수 입력 맥락
+            else if (raw.match(/(분수|루트|제곱근)/)) {
+                if (raw.match(/(위에숫자|제곱근|ⁿ)/)) {
+                    res = "루트 위에 숫자를 직접 써넣는(ⁿ√) 계산은 <span class='key-badge'>SHIFT</span> + <span class='key-badge'>x■</span> 버튼을 사용하세요. 일반 루트 버튼과는 기능이 다릅니다.";
+                } else if (raw.includes("분수")) {
+                    res = "분수 입력은 <span class='key-badge'>■/□</span> 버튼입니다. 대분수가 필요하다면 <span class='key-badge'>SHIFT</span>를 먼저 누르고 해당 버튼을 누르세요.";
+                } else {
+                    res = "기본 제곱근은 <span class='key-badge'>√</span> 버튼입니다.";
+                }
+            }
+            // 5. 허수/복소수 맥락
+            else if (raw.match(/(허수|복소수|i입력|i는어디)/)) {
+                res = "허수 i를 입력하려면 먼저 <span class='key-badge'>MODE</span> -> 2번(CMPLX) 모드로 들어가야 합니다. 그 상태에서 <span class='key-badge'>ENG</span> 버튼을 누르면 i가 입력됩니다.";
+            }
+            // 6. 시스템 리셋/종료
+            else if (raw.match(/(초기화|리셋|reset|지우기)/)) {
+                res = "모든 설정을 공장 출고 상태로 되돌리려면 <span class='key-badge'>SHIFT</span> + <span class='key-badge'>9</span> -> 3(All) -> <span class='key-badge'>=</span> -> <span class='key-badge'>AC</span> 순으로 누르시면 됩니다.";
+            }
+            else if (raw.match(/(종료|끄기|off)/)) {
+                res = "전원을 끄는 방법은 <span class='key-badge'>SHIFT</span> + <span class='key-badge'>AC</span>입니다.";
+            }
+            // 7. 기타 범용 응대
+            else {
+                res = "질문하신 내용이 계산기의 어떤 상황인지 조금만 더 자세히 말씀해 주실 수 있나요? (예: ~하는 버튼이 어디 있는지, ~모드에서 계산이 안 될 때 등)";
+            }
+            addMsg(res, 'bot');
+        }, 600);
+    }
+
+    function addMsg(t, s) {
+        const c = document.getElementById('chat-container');
+        const d = document.createElement('div');
+        d.className = `msg ${s}`; d.innerHTML = t;
+        c.appendChild(d); c.scrollTop = c.scrollHeight;
+    }
+
+    window.onload = build;
+</script>
+</body>
+</html>
